@@ -28,8 +28,10 @@ const MaintenanceCalculator: React.FC = () => {
       <div className="p-8">
         <div className="space-y-6">
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Total Surveillance Points: {cameraCount}</label>
+            <label htmlFor="camera-count" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Total Surveillance Points: {cameraCount}</label>
             <input 
+              id="camera-count"
+              aria-label="Total Surveillance Points"
               type="range" min="4" max="256" step="4" 
               value={cameraCount} onChange={(e) => setCameraCount(parseInt(e.target.value))}
               className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#002366]"
@@ -37,8 +39,10 @@ const MaintenanceCalculator: React.FC = () => {
           </div>
           
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Access Control Terminals: {accessPoints}</label>
+            <label htmlFor="access-points" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Access Control Terminals: {accessPoints}</label>
             <input 
+              id="access-points"
+              aria-label="Access Control Terminals"
               type="range" min="1" max="50" step="1" 
               value={accessPoints} onChange={(e) => setAccessPoints(parseInt(e.target.value))}
               className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#002366]"
@@ -46,15 +50,17 @@ const MaintenanceCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Operational Requirement</label>
-            <div className="flex bg-gray-100 p-1 rounded-md">
+            <label id="urgency-label" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Operational Requirement</label>
+            <div role="group" aria-labelledby="urgency-label" className="flex bg-gray-100 p-1 rounded-md">
               <button 
+                aria-pressed={urgency === 'Standard'}
                 onClick={() => setUrgency('Standard')}
                 className={`flex-1 py-2 text-sm font-bold rounded ${urgency === 'Standard' ? 'bg-white shadow text-[#002366]' : 'text-gray-500'}`}
               >
                 Standard (Next Day)
               </button>
               <button 
+                aria-pressed={urgency === 'Critical'}
                 onClick={() => setUrgency('Critical')}
                 className={`flex-1 py-2 text-sm font-bold rounded ${urgency === 'Critical' ? 'bg-[#002366] text-white shadow' : 'text-gray-500'}`}
               >
@@ -65,7 +71,7 @@ const MaintenanceCalculator: React.FC = () => {
         </div>
 
         <div className="mt-10 p-6 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-          <div className="flex justify-between items-start mb-4">
+          <div className="flex justify-between items-start mb-4" aria-live="polite">
             <div>
               <span className={`px-3 py-1 text-xs font-bold rounded-full text-white ${
                 estimate.tier === 'Platinum' ? 'bg-indigo-600' : estimate.tier === 'Gold' ? 'bg-yellow-600' : 'bg-gray-600'
